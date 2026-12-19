@@ -1,0 +1,161 @@
+* {
+    box-sizing: border-box;
+}
+
+:root {
+    --font-main: Arial, sans-serif;
+    --accent: #5d4037;
+    --accent-light: #8d6e63;
+    --bg-page: #f4ebd9;
+    --surface: #FFFFFF;
+    --border: #94A3B8;
+    --focus: #C2410C;
+}
+
+body {
+    font-family: var(--font-main);
+    color: #3e2723;
+    background-color: var(--bg-page);
+    margin: 0;
+    padding: 40px 20px;
+    font-size: 1rem;
+    line-height: 1.5;
+}
+
+header, main, footer {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+h1, h2, h3 {
+    color: var(--accent);
+}
+
+a {
+    color: var(--accent);
+}
+
+h1 {
+    border-bottom: 3px solid #8d6e63;
+    padding-bottom: 10px;
+}
+
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 20px 0 30px;
+}
+
+nav a {
+    display: block;
+    padding: 10px 20px;
+    color: var(--accent);
+    border: 2px solid var(--accent-light);
+    text-decoration: none;
+    font-weight: bold;
+    text-transform: uppercase;
+    font-size: 14px;
+    letter-spacing: 1px;
+    transition: 0.3s;
+}
+
+nav a:hover,
+nav a:focus-visible {
+    background-color: var(--accent-light);
+    color: #fff;
+}
+
+nav a[aria-current="page"] {
+    background-color: var(--accent);
+    color: #f4ebd9;
+    border-color: var(--accent);
+    cursor: default;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    border: 5px solid #fff;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+@media (max-width: 600px) {
+    img {
+        float: none !important;
+        margin: 0 0 15px 0 !important;
+        width: 100% !important;
+    }
+}
+
+form {
+    background: #fff;
+    padding: 25px;
+    border-radius: 8px;
+    border: 1px solid #dee2e6;
+    max-width: 500px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+}
+
+form p {
+    margin-bottom: 15px;
+}
+
+input[type="number"],
+input[type="text"],
+input[type="email"],
+select,
+textarea {
+    width: 100%;
+    padding: 10px;
+    margin-top: 5px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-sizing: border-box;
+    font-family: inherit;
+    font-size: 16px;
+    transition: border-color 0.2s ease;
+}
+
+input[type="number"]:focus,
+input[type="text"]:focus,
+input[type="email"]:focus,
+select:focus,
+textarea:focus {
+    border-color: #8d6e63;
+    box-shadow: 0 0 5px rgba(141, 110, 99, 0.3);
+}
+
+button[type="submit"] {
+    width: 100%;
+    padding: 12px 20px;
+    background-color: #5d4037;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: bold;
+    transition: background-color 0.2s ease;
+}
+
+button[type="submit"]:hover {
+    background-color: #3e2723;
+}
+
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+button:focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 3px;
+}
+
+.card {
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 0.5rem;
+    padding: 1rem;
+    margin-bottom: 1rem;
+}

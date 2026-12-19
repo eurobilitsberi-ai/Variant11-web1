@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="ru">
+
+<head>
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+    <script>
+        if ("serviceWorker" in navigator) {
+            navigator.serviceWorker.register("sw.js");
+        }
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Каталог — Магазин электроники</title>
+    <style>
+        /* ===== ОБЩИЙ КОНТЕЙНЕР МАГАЗИНА ===== */
+        .shop-wrap {
+            max-width: 520px;
+            margin: 0 auto;
+            padding: 20px 16px 40px;
+        }
+
+        /* ===== ШАПКА ===== */
+        .shop-header {
+            text-align: center;
+            margin-bottom: 24px;
+        }
+        .shop-header h1 {
+            font-size: 26px;
+            margin: 0 0 6px;
+            color: var(--accent);
+            border-bottom: 3px solid var(--accent-light);
+            display: inline-block;
+            padding-bottom: 6px;
+        }
+        .shop-header p {
+            margin: 8px 0 0;
+            color: #8d6e63;
+            font-size: 15px;
+        }
+
+        /* ===== ПОИСК ===== */
+        .search-input {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1px solid #bcaaa4;
+            border-radius: 10px;
+            font-family: inherit;
+            font-size: 16px;
+            margin-bottom: 16px;
+            background: #fff;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+        .search-input:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(93, 64, 55, 0.15);
+            outline: none;
+        }
+
+        /* ===== ПЛАШКА ВЫБРАННОГО ===== */
+        .selected-line {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: #fff;
+            border: 2px solid var(--accent);
+            border-radius: 12px;
+            padding: 14px 18px;
+            margin-bottom: 20px;
+            font-weight: bold;
+            color: var(--accent);
+            font-size: 16px;
+            box-shadow: 0 4px 12px rgba(93, 64, 55, 0.15);
+        }
+        .selected-line::before {
+            content: "✓";
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            background: var(--accent);
+            color: #fff;
+            font-size: 15px;
+            flex-shrink: 0;
+        }
+        .selected-line.empty {
+            border-style: dashed;
+            border-color: #bcaaa4;
+            color: #a1887f;
+            font-weight: normal;
+            box-shadow: none;
+        }
+        .selected-line.empty::before {
+            content: "?";
+            background: #bcaaa4;
+        }
+
+        /* ===== СПИСОК ТОВАРОВ ===== */
+        .product-list {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+        .product-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            background: #fff;
+            border: 1px solid #dee2e6;
+            border-radius: 14px;
+            padding: 18px 20px;
+            text-decoration: none;
+            color: inherit;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.06);
+            transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+        }
+        .product-item:hover,
+        .product-item:focus-visible {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(93, 64, 55, 0.18);
+            border-color: var(--accent-light);
+        }
+        .product-item .p-info {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            min-width: 0;
+        }
+        .product-item .p-name {
+            font-size: 18px;
+            font-weight: bold;
+            color: #3e2723;
+        }
+        .product-item .p-price {
+            font-size: 16px;
+            color: var(--accent);
+            font-weight: bold;
+        }
+        .product-item .p-arrow {
+            font-size: 22px;
+            color: var(--accent-light);
+            flex-shrink: 0;
+            transition: transform 0.2s ease;
+        }
+        .product-item:hover .p-arrow {
+            transform: translateX(4px);
+            color: var(--accent);
+        }
+
+        /* ===== ПУСТАЯ ВЫДАЧА ===== */
+        .empty-result {
+            text-align: center;
+            color: #a1887f;
+            padding: 24px 12px;
+            font-size: 15px;
+        }
+
+        /* ===== МОБИЛЬНАЯ АДАПТАЦИЯ ===== */
+        @media (max-width: 420px) {
+            .shop-header h1 { font-size: 22px; }
+            .product-item { padding: 14px 16px; }
+            .product-item .p-name { font-size: 16px; }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <p><strong>Магазин электроники</strong></p>
+        <nav>
+            <a href="Myzey.html">Главная</a>
+            <a href="catalog.html" aria-current="page">Каталог</a>
+            <a href="form.html">Форма</a>
+        </nav>
+    </header>
+
+    <main class="shop-wrap">
+        <div class="shop-header">
+            <h1>Каталог товаров</h1>
+            <p>Выберите один товар — мы запомним ваш выбор</p>
+        </div>
+
+        <input id="search" class="search-input" type="search"
+               placeholder="Поиск по названию..." autocomplete="off">
+
+        <div id="selected-line" class="selected-line empty">Товар не выбран</div>
+        <div id="product-list" class="product-list"></div>
+    </main>
+
+    <footer>
+        <p>Учебный прототип · Вариант 11</p>
+    </footer>
+
+    <script src="shop.js"></script>
+    <script>
+        // ===== 1. ПОДГОТОВКА ДАННЫХ =====
+        const allItems = Object.keys(PRODUCTS).map(id => ({
+            id: id,
+            name: PRODUCTS[id].name,
+            price: PRODUCTS[id].price,
+            color: PRODUCTS[id].color
+        }));
+
+        // ===== 2. ФУНКЦИЯ ФИЛЬТРАЦИИ =====
+        function filterByText(items, query) {
+            const q = query.trim().toLowerCase();
+            if (!q) return items;
+            return items.filter(item => item.name.toLowerCase().includes(q));
+        }
+
+        // ===== 3. ОТРИСОВКА СПИСКА =====
+        const listEl = document.getElementById("product-list");
+
+        function renderList(query) {
+            const filtered = filterByText(allItems, query);
+
+            if (filtered.length === 0) {
+                listEl.innerHTML = `<div class="empty-result">Ничего не найдено по запросу «${query}»</div>`;
+                return;
+            }
+
+            listEl.innerHTML = filtered.map(p => `
+    <a class="product-item" href="${p.id === '1' ? 'item.html' : 'item' + p.id + '.html'}">
+                    <span class="p-info">
+                        <span class="p-name">${p.name}</span>
+                        <span class="p-price">${p.price} ₽</span>
+                    </span>
+                    <span class="p-arrow">→</span>
+                </a>
+            `).join("");
+        }
+
+        // ===== 4. ПОИСК + СОХРАНЕНИЕ ЗАПРОСА =====
+        const searchInput = document.getElementById("search");
+
+        searchInput.addEventListener("input", () => {
+            renderList(searchInput.value);
+            sessionStorage.setItem("searchQuery", searchInput.value);
+        });
+
+        // ===== 5. ВОССТАНОВЛЕНИЕ ПОСЛЕ ОБНОВЛЕНИЯ =====
+        const savedQuery = sessionStorage.getItem("searchQuery") || "";
+        searchInput.value = savedQuery;
+        renderList(savedQuery);
+
+        // ===== 6. СТРОКА ВЫБРАННОГО ТОВАРА =====
+        const selected = getSelectedProduct();
+        const line = document.getElementById("selected-line");
+        if (selected) {
+            line.textContent = `Выбрано: ${selected.name} — ${selected.price} ₽`;
+            line.classList.remove("empty");
+        }
+    </script>
+
+</body>
+</html>

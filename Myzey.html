@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="ru">
+
+<head>
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+    <script>
+        if ("serviceWorker" in navigator) {
+            navigator.serviceWorker.register("sw.js");
+        }
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Магазин электроники — Вариант 11</title>
+    <style>
+        .shop-wrap {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px 16px 40px;
+        }
+        .shop-hero {
+            background: linear-gradient(rgba(62, 39, 35, 0.75), rgba(62, 39, 35, 0.75)),
+                        url('images/non.png');
+            background-size: cover;
+            background-position: center;
+            border-radius: 16px;
+            padding: 40px 24px;
+            text-align: center;
+            color: #fff;
+            margin-bottom: 28px;
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
+        }
+        .shop-hero h2 {
+            font-size: 28px;
+            margin: 0 0 10px;
+            color: #fff;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.8);
+        }
+        .shop-hero p {
+            font-size: 17px;
+            margin: 0 0 20px;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8);
+        }
+        .shop-hero a {
+            display: inline-block;
+            background: #f4ebd9;
+            color: #5d4037;
+            padding: 12px 26px;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 17px;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+        .shop-hero a:hover {
+            background: #fff;
+            transform: scale(1.05);
+        }
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 18px;
+        }
+        .product-card {
+            background: #fff;
+            border: 1px solid #dee2e6;
+            border-radius: 14px;
+            padding: 18px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.06);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+        .product-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 20px rgba(93, 64, 55, 0.16);
+        }
+        .product-card h3 {
+            margin: 0 0 8px;
+            color: var(--accent);
+            font-size: 19px;
+        }
+        .product-card .p-price {
+            font-size: 18px;
+            color: var(--accent);
+            font-weight: bold;
+            margin: 0 0 8px;
+        }
+        .product-card .p-feature {
+            font-size: 14px;
+            color: #666;
+            margin: 0;
+        }
+        @media (max-width: 480px) {
+            .shop-hero h2 { font-size: 22px; }
+            .shop-hero { padding: 28px 16px; }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <p><strong>Магазин электроники</strong></p>
+        <nav>
+            <a href="Myzey.html" aria-current="page">Главная</a>
+            <a href="catalog.html">Каталог</a>
+            <a href="form.html">Форма</a>
+        </nav>
+    </header>
+
+    <main class="shop-wrap">
+        <div class="shop-hero">
+            <h2>Техника для жизни</h2>
+            <p>Наушники, колонки и аккумуляторы с быстрой доставкой</p>
+            <a href="catalog.html">Перейти в каталог →</a>
+        </div>
+
+        <div class="product-grid">
+            <a class="product-card" href="item.html">
+                <h3>Наушники</h3>
+                <p class="p-price">2990 ₽</p>
+                <p class="p-feature">Цвет корпуса: чёрный</p>
+            </a>
+            <a class="product-card" href="item2.html">
+                <h3>Колонка</h3>
+                <p class="p-price">1990 ₽</p>
+                <p class="p-feature">Цвет корпуса: синий</p>
+            </a>
+            <a class="product-card" href="item3.html">
+                <h3>Внешний аккумулятор</h3>
+                <p class="p-price">1490 ₽</p>
+                <p class="p-feature">Цвет корпуса: белый</p>
+            </a>
+        </div>
+    </main>
+
+    <footer>
+        <p>Учебный прототип · Вариант 11 · v2</p>
+    </footer>
+
+</body>
+</html>

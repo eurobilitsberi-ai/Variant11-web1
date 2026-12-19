@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="ru">
+
+<head>
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+    <script>
+        if ("serviceWorker" in navigator) {
+            navigator.serviceWorker.register("sw.js");
+        }
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Наушники — Магазин электроники</title>
+    <style>
+        .card-wrap {
+            max-width: 520px;
+            margin: 0 auto;
+            padding: 20px 16px 40px;
+        }
+        .card-box {
+            background: #fff;
+            border: 1px solid #dee2e6;
+            border-radius: 16px;
+            padding: 24px 22px;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+        }
+        .card-box h1 {
+            font-size: 24px;
+            margin: 0 0 12px;
+            color: var(--accent);
+            border-bottom: 3px solid var(--accent-light);
+            display: inline-block;
+            padding-bottom: 6px;
+        }
+        .c-price {
+            font-size: 26px;
+            color: var(--accent);
+            font-weight: bold;
+            margin: 16px 0 8px;
+        }
+        .c-feature {
+            font-size: 16px;
+            color: #5d4037;
+            margin: 0 0 22px;
+            padding: 10px 14px;
+            background: #f4ebd9;
+            border-radius: 10px;
+            border-left: 4px solid var(--accent-light);
+        }
+        .select-btn, .back-btn {
+            display: block;
+            width: 100%;
+            padding: 14px 20px;
+            border-radius: 10px;
+            border: none;
+            font-size: 17px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-bottom: 12px;
+            transition: background-color 0.2s ease, transform 0.15s ease;
+        }
+        .select-btn {
+            background: var(--accent);
+            color: #fff;
+            box-shadow: 0 4px 12px rgba(93, 64, 55, 0.3);
+        }
+        .select-btn:hover {
+            background: #3e2723;
+            transform: translateY(-2px);
+        }
+        .back-btn {
+            background: #eee;
+            color: #333;
+        }
+        .back-btn:hover {
+            background: #ddd;
+        }
+        @media (max-width: 420px) {
+            .card-box { padding: 18px 16px; }
+            .card-box h1 { font-size: 20px; }
+            .c-price { font-size: 22px; }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <p><strong>Магазин электроники</strong></p>
+        <nav>
+            <a href="Myzey.html">Главная</a>
+            <a href="catalog.html">Каталог</a>
+            <a href="form.html">Форма</a>
+        </nav>
+    </header>
+
+    <main class="card-wrap">
+        <div class="card-box">
+            <h1>Космические шахматы</h1>
+<div class="c-price">1200 ₽</div>
+<div class="c-feature">Материал: пластик</div>
+<button class="select-btn" onclick="selectProduct('1')">Выбрать</button>
+            <button class="back-btn" onclick="location.href='catalog.html'">← Назад в каталог</button>
+        </div>
+    </main>
+
+    <footer>
+        <p>Учебный прототип · Вариант 11</p>
+    </footer>
+
+    <script src="shop.js"></script>
+
+</body>
+</html>
