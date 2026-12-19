@@ -1,6 +1,6 @@
 const CACHE = "shop-v2";
 const FILES = [
-  "Myzey.html",
+  "index.html",
   "catalog.html",
   "form.html",
   "item.html",
