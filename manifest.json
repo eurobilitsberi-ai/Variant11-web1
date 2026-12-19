@@ -1,7 +1,7 @@
 {
   "name": "Магазин электроники",
   "short_name": "Магазин",
-  "start_url": "Myzey.html",
+  "start_url": "index.html",
   "display": "standalone",
   "background_color": "#f4ebd9",
   "theme_color": "#5d4037",
